@@ -1,3 +1,6 @@
+/**
+ * @fileoverview AuthContext.tsx manages global user authentication state, token storage, and registration/login sessions.
+ */
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { api } from '../utils/api';
 import { disconnectSocket } from '../utils/socket';
