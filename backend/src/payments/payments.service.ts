@@ -1,3 +1,6 @@
+/**
+ * @fileoverview PaymentsService verifies client transactions and releases/refunds escrows.
+ */
 import { Injectable, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { StellarService } from '../stellar/stellar.service';
