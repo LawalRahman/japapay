@@ -1,3 +1,6 @@
+/**
+ * @fileoverview AppController provides basic root routing health checks.
+ */
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service';
 
