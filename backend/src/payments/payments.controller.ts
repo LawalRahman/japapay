@@ -1,3 +1,6 @@
+/**
+ * @fileoverview PaymentsController handles on-chain checking requests and disputes.
+ */
 import { Controller, Post, Body, Get, UseGuards, Request } from '@nestjs/common';
 import { PaymentsService } from './payments.service';
 import { VerifyPaymentDto } from './dto/verify-payment.dto';
