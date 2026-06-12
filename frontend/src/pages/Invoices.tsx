@@ -1,3 +1,6 @@
+/**
+ * @fileoverview Invoices.tsx displays billing records, invoice creation forms, and handles Stellar network payment requests.
+ */
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../context/AuthContext';
