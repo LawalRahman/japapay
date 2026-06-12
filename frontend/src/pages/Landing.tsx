@@ -1,3 +1,6 @@
+/**
+ * @fileoverview Landing.tsx serves the animated promotional overview of AfriPay.
+ */
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Coins, Zap, Shield, FileText, ArrowRight, CheckCircle2 } from 'lucide-react';
