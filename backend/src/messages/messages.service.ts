@@ -1,3 +1,6 @@
+/**
+ * @fileoverview MessagesService acts as the storage driver for user-to-user messages.
+ */
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { Role } from '@prisma/client';
