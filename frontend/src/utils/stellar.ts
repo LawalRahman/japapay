@@ -1,3 +1,6 @@
+/**
+ * @fileoverview stellar.ts provides helpers to load Freighter client extensions.
+ */
 import * as StellarSdk from '@stellar/stellar-sdk';
 import axios from 'axios';
 
