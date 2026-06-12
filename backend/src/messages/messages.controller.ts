@@ -1,3 +1,6 @@
+/**
+ * @fileoverview MessagesController provides rest logging of communication histories.
+ */
 import { Controller, Get, Post, Body, Param, UseGuards, Request } from '@nestjs/common';
 import { MessagesService } from './messages.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
