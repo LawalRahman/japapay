@@ -1,3 +1,6 @@
+/**
+ * @fileoverview AuthService handles password hashing and issuing passport JWT tokens.
+ */
 import { Injectable, ConflictException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service';
