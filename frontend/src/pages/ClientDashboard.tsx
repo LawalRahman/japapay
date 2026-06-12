@@ -1,3 +1,6 @@
+/**
+ * @fileoverview ClientDashboard.tsx renders expenditures, invoice analytics, and active escrows for hiring users.
+ */
 import React, { useEffect, useState } from 'react';
 import { api } from '../utils/api';
 import { Link } from 'react-router-dom';
