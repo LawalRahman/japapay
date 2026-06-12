@@ -1,3 +1,6 @@
+/**
+ * @fileoverview MessagesGateway handles WebSockets connections, direct messaging routing, read receipts, and typing indicators via socket.io.
+ */
 import {
   WebSocketGateway,
   SubscribeMessage,
