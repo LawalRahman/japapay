@@ -1,3 +1,6 @@
+/**
+ * @fileoverview NotificationsService triggers database notifications on lifecycle transactions.
+ */
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
