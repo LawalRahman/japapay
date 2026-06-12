@@ -1,3 +1,6 @@
+/**
+ * @fileoverview api.ts configures the Axios API instance with automatic JWT header enrichment.
+ */
 import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
