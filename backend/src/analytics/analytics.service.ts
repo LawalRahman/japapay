@@ -1,3 +1,7 @@
+/**
+ * @fileoverview AnalyticsService compiles dashboard metrics from the database.
+ * It computes revenue, dispute counts, and trend volume data for Recharts visualization.
+ */
 import { Injectable, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { Role, InvoiceStatus, EscrowStatus } from '@prisma/client';
