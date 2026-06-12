@@ -31,7 +31,7 @@ const PrivateRoute: React.FC<{ children: React.ReactNode; allowedRoles?: string[
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 font-sans font-semibold">
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-400 font-sans font-semibold">
         Verifying AfriPay Session...
       </div>
     );
