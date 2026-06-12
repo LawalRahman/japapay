@@ -1,3 +1,6 @@
+/**
+ * @fileoverview Profile.tsx manages and updates the user's personal profile and blockchain configuration settings.
+ */
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../context/AuthContext';
