@@ -1,3 +1,6 @@
+/**
+ * @fileoverview Register.tsx renders the client/freelancer registration page using React Hook Form and Zod schema validations.
+ */
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
