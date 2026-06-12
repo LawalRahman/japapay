@@ -1,3 +1,6 @@
+/**
+ * @fileoverview main.ts initializes the NestJS backend application with swagger and validation pipes.
+ */
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
