@@ -109,6 +109,8 @@ export class StellarService implements OnModuleInit {
 
       // 2. Validate memo matches invoice number or invoice ID
       // Stellar transactions support text, id, or hash memos. We search text memos.
+      // CRITICAL SECURITY NOTE: Enforcing exact unique invoice number mapping in the 
+      // transaction memo protects the platform against invoice reuse / double-spend replays.
       const memoText = tx.memo;
       if (memoText !== invoiceNumber) {
         this.logger.warn(`Transaction memo "${memoText}" does not match invoice number "${invoiceNumber}".`);
