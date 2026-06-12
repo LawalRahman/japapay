@@ -1,3 +1,7 @@
+/**
+ * @fileoverview AnalyticsController manages request routing for AfriPay dashboard metrics.
+ * It secures paths and processes queries for system metrics based on roles.
+ */
 import { Controller, Get, UseGuards, Request } from '@nestjs/common';
 import { AnalyticsService } from './analytics.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
