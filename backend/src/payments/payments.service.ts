@@ -294,8 +294,12 @@ export class PaymentsService {
       return this.releaseEscrow(userId, Role.ADMIN, invoiceId);
     } else {
       // Refund to client
+      const clientWallet = await this.stellarService.getEscrowSenderWallet(invoice.invoiceNumber);
+      if (!clientWallet) {
+        throw new BadRequestException('Could not retrieve client wallet for refund.');
+      }
       const refundHash = await this.stellarService.releaseEscrow(
-        invoice.escrow.escrowWallet || 'GDSENDERWALLET1234567890ABCDEF1234567890ABCDEF1234567890', // In real life, retrieve client's refund address or send back
+        clientWallet,
         invoice.amount,
         `${invoice.invoiceNumber}-REFUND`,
       );

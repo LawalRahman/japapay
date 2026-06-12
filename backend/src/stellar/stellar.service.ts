@@ -261,4 +261,43 @@ export class StellarService implements OnModuleInit {
       throw new Error(`Escrow release transaction failed on Stellar blockchain: ${err.message}`);
     }
   }
+
+  /**
+   * Retrieves the sender's wallet address for a given escrow funding transaction by invoice number
+   */
+  async getEscrowSenderWallet(invoiceNumber: string): Promise<string | null> {
+    if (this.isSimulationMode) {
+      return 'GDSENDERWALLET1234567890ABCDEF1234567890ABCDEF1234567890';
+    }
+
+    try {
+      const escrowWallet = this.getEscrowWalletAddress();
+      const txs = await this.server.transactions().forAccount(escrowWallet).order('desc').limit(100).call();
+      
+      const tx = txs.records.find((r) => r.memo === invoiceNumber && r.successful);
+      if (!tx) {
+        this.logger.warn(`No successful transaction found with memo "${invoiceNumber}" for escrow wallet.`);
+        return null;
+      }
+
+      const operations = await this.server.operations().forTransaction(tx.hash).call();
+      const paymentOp = operations.records.find(
+        (op: any) => op.type === 'payment' && op.to === escrowWallet,
+      );
+
+      if (!paymentOp) {
+        this.logger.warn(`No payment operation to escrow wallet found in transaction ${tx.hash}`);
+        return null;
+      }
+
+      const payOp = paymentOp as any;
+      return payOp.from;
+    } catch (err) {
+      this.logger.error(`Error retrieving escrow sender wallet for invoice ${invoiceNumber}:`, err.message);
+      if (process.env.NODE_ENV !== 'production') {
+        return 'GDSENDERWALLET1234567890ABCDEF1234567890ABCDEF1234567890';
+      }
+      return null;
+    }
+  }
 }
