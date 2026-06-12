@@ -1,3 +1,6 @@
+/**
+ * @fileoverview App.tsx configures global React Router routes, private router guards, and query client contexts.
+ */
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
