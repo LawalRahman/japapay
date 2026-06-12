@@ -1,3 +1,6 @@
+/**
+ * @fileoverview AuthController exposes authentication endpoints like login and registration.
+ */
 import { Controller, Post, Body, UnauthorizedException } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
