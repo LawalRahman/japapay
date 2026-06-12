@@ -1,3 +1,6 @@
+/**
+ * @fileoverview Chat.tsx renders the real-time chat user interface with WebSockets and active typing indicators.
+ */
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../utils/api';
