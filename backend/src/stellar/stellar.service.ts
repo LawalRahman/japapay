@@ -1,3 +1,6 @@
+/**
+ * @fileoverview StellarService manages platform escrow wallets and verifies on-chain payments and escrow releases on Stellar network.
+ */
 import { Injectable, OnModuleInit, Logger } from '@nestjs/common';
 import * as StellarSdk from '@stellar/stellar-sdk';
 import axios from 'axios';
