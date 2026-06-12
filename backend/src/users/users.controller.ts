@@ -1,3 +1,6 @@
+/**
+ * @fileoverview UsersController handles user profile modifications.
+ */
 import { Controller, Get, Patch, Body, UseGuards, Request } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
