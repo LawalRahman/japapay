@@ -1,3 +1,6 @@
+/**
+ * @fileoverview NotificationsController serves persistent system alerts to the user feed.
+ */
 import { Controller, Get, Patch, Param, UseGuards, Request } from '@nestjs/common';
 import { NotificationsService } from './notifications.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
