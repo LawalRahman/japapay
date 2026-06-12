@@ -1,3 +1,6 @@
+/**
+ * @fileoverview PrismaService provides global hooks to establish database client connections and teardown handlers.
+ */
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 
