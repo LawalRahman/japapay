@@ -1,3 +1,6 @@
+/**
+ * @fileoverview InvoicesService validates invoice attributes and compiles PDF records.
+ */
 import { Injectable, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
