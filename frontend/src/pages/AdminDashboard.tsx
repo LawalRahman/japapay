@@ -1,3 +1,6 @@
+/**
+ * @fileoverview AdminDashboard.tsx displays platform metrics, system logs, and manages the dispute resolution queue.
+ */
 import React, { useEffect, useState } from 'react';
 import { api } from '../utils/api';
 import {
