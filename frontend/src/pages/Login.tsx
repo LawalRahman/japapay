@@ -1,3 +1,6 @@
+/**
+ * @fileoverview Login.tsx renders the Zod-validated authentication page.
+ */
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
