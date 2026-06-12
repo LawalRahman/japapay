@@ -1,3 +1,6 @@
+/**
+ * @fileoverview InvoicesController routes CRUD queries and PDF generation triggers.
+ */
 import { Controller, Get, Post, Patch, Body, Param, UseGuards, Request, Res } from '@nestjs/common';
 import { InvoicesService } from './invoices.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
