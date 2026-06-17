@@ -1,33 +1,117 @@
-# Submission Guide for Drips Wave
+# japapay: Drips Wave Community Edition
 
-## What Makes This Project Special
+## 🌍 What Makes japapay Special
 
-[Describe your project's unique value proposition, innovation, and why it's valuable for the Drips Wave community]
+**japapay** is a production-ready fintech platform solving African freelancer payment barriers using Stellar blockchain. We're now an **open-source project** welcoming community contributions through the **Drips Wave** program.
 
-## Quick Start (< 10 minutes)
+### The Problem We Solve
+- **High Fees**: International transfers cost 10-15% in fees
+- **Slow Settlements**: Payments take 3-7 business days
+- **Risk**: No escrow protection for freelancers
 
-1. **Setup**
-   ```bash
-   git clone <repo-url>
-   cd <project>
-   npm install
-   cp .env.example .env
-   npm run dev
-   ```
+### Our Solution
+- **Instant Settlement**: 3-5 seconds on Stellar blockchain
+- **Sub-Penny Fees**: Less than $0.0001 per transaction
+- **On-Chain Escrow**: Secure, programmable contracts
+- **Open Source**: Community-driven development through Drips Wave
 
-2. **Verify**
-   - Open http://localhost:3001 (or your port)
-   - Check `/health` endpoint
-   - Run `npm test`
+## 🚀 Quick Start (< 10 minutes)
 
-## Code Review Guidance
+### For Judges/Testers
+```bash
+# Clone and setup
+git clone https://github.com/[username]/japapay.git
+cd japapay
 
-### Architecture
-- **Entry Point:** `src/main.ts` or `src/index.ts`
-- **Structure:** [Describe module organization]
-- **Key Files:** [List important files for reviewers]
+# Backend (Terminal 1)
+cd backend
+npm install
+npx prisma db push
+npx prisma db seed
+npm run start:dev
+# Backend: http://localhost:3000
+
+# F📖 Code Review Guidance
+
+### Architecture Overview
+
+**Backend Structure** (`backend/src`)
+```
+├── auth/          - JWT authentication & roles
+├── users/         - User management
+├── invoices/      - Invoice generation & tracking
+├── payments/      - Stellar payment processing
+├── stellar/       - Blockchain integration
+├── messages/      - Real-time WebSocket chat
+├── notifications/ - Event notifications
+├── analytics/     - Dashboard metrics
+└── prisma/        - Database ORM
+```
+
+**Frontend Structure** (`frontend/src`)
+```
+├── components/    - Reusable React components
+├── pages/         - Route pages (Dashboard, Invoices, Chat)
+├── context/       - Auth state management
+├── utils/         - API clients, Stellar SDK helpers
+└── assets/        - Images and styling
+```
+
+### Key Entry Points
+- **Backend**: `backend/src/main.ts` - NestJS bootstrap
+- **Frontend**: `frontend/src/main.tsx` - React entry point
+- **Database**: `backend/prisma/schema.prisma` - Data models
+
+### Important Files to Review
+- `backend/src/stellar/stellar.service.ts` - Blockchain logic
+- `backend/src/payments/payments.service.ts` - Payment handling
+- `frontend/src/pages/AdminDashboard.tsx` - Admin UI
+- `backend/src/messages/messages.gateway.ts` - WebSocket setup
 
 ### Testing
+```bash
+# Backend tests
+cd backend
+npm test                  # Unit tests
+npm run test:e2e         # End-to-end tests
+npm run lint             # Code quality
+npm run build            # Production build
+
+# Frontend tests (if configured)
+cd frontend
+npm run lint             # Code quality
+npm run build            # Production build
+```
+
+### Features to Highlight
+1. **Stellar Blockchain Integration**: Direct payment settlement in 3-5 seconds
+2. **On-Chain Escrow System**: Programmable, multi-party fund management
+3. **Real-Time Chat**: WebSocket-powered live messaging with indicators
+4. **Role-Based Dashboards**: Admin, freelancer, and client UIs
+5. **PDF Invoicing**: Dynamic PDF generation with blockchain payment links
+
+## 🔐 Technical Highlights
+
+### Code Quality
+- ✅ TypeScript strict mode enabled
+- ✅ ESLint + Prettier configured
+- ✅ Module-based NestJS architecture
+- ✅ Prisma ORM for type-safe queries
+- ✅ React hooks best practices
+
+### Security
+- ✅ JWT authentication with expiry
+- ✅ Role-based access control (RBAC)
+- ✅ Password hashing with bcrypt
+- ✅ Environment variable configuration
+- ✅ No hardcoded secrets
+
+### Production Ready
+- ✅ Comprehensive error handling
+- ✅ Input validation throughout
+- ✅ Transaction verification
+- ✅ Database transactions for escrow
+- ✅ Health check endpoints
 - Unit tests: `npm test`
 - Build: `npm run build`
 - Linting: `npm run lint`
